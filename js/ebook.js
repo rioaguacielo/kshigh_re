@@ -39,7 +39,7 @@
   }
 
   function bind() {
-    var upd = function () { $('#num').textContent = (flip.getCurrentPageIndex() + 1) + ' / ' + flip.getPageCount(); };
+    var upd = refresh;
     flip.on('flip', upd); flip.on('changeOrientation', upd); upd();
   }
 
@@ -77,9 +77,25 @@
     }).finally(function () { $('#loading').classList.remove('on'); $('#loading').textContent = '동문회지를 불러오는 중…'; });
   }
 
+  function pad(n) { return ('00' + n).slice(-3); }
+
+  /* 쪽 이미지로 된 동문회지 — 보이는 쪽만 그때그때 불러옴(lazy) */
+  function showImages(b) {
+    W = b.w || 1133; H = b.h || 1602;
+    var el = freshBook(), html = '';
+    for (var i = 1; i <= b.count; i++)
+      html += '<div class="page"><img loading="lazy" decoding="async" src="' + b.dir + 'p' + pad(i) + '.jpg" alt="' + esc(b.issue) + ' ' + i + '쪽"></div>';
+    el.innerHTML = html;
+    flip = new St.PageFlip(el, opts());
+    flip.loadFromHTML(el.querySelectorAll('.page'));
+    bind();
+  }
+
   function openBook(id) {
     var b = K.books.filter(function (x) { return x.id === id; })[0] || K.books[0];
-    if (b.pdf) showPDF(b.pdf); else showHTML(samplePages());
+    if (b.count) showImages(b);
+    else if (b.pdf) showPDF(b.pdf);
+    else showHTML(samplePages());
   }
 
   var sel = $('#bookSel');
@@ -96,7 +112,13 @@
   $('#next').onclick = function () { flip && flip.flipNext(); };
   $('#first').onclick = function () { flip && flip.turnToPage(0); refresh(); };
   $('#last').onclick = function () { flip && flip.turnToPage(flip.getPageCount() - 1); refresh(); };
-  function refresh() { if (flip) $('#num').textContent = (flip.getCurrentPageIndex() + 1) + ' / ' + flip.getPageCount(); }
+  function refresh() {
+    if (!flip) return;
+    var i = flip.getCurrentPageIndex(), n = flip.getPageCount(), txt = (i + 1) + '';
+    // 두 쪽 펼침일 때 '2–3' 처럼 표시
+    if (flip.getOrientation && flip.getOrientation() === 'landscape' && i > 0 && i < n - 1) txt = (i + 1) + '–' + (i + 2);
+    $('#num').textContent = txt + ' / ' + n;
+  }
   $('#fs').onclick = function () {
     if (document.fullscreenElement) document.exitFullscreen();
     else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();

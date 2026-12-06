@@ -107,8 +107,12 @@ window.KS = {
     bank: '국민은행 839201-04-127799 (예금주: 경신총동문회)'
   },
 
-  /* 전자책 — pdf 경로를 넣으면 실제 동문회지 PDF가 열립니다. (ebook 폴더에 PDF 업로드) */
+  /* 전자책 동문회지 「아카라카 경신」
+     - 이미지 방식(권장): ebook/폴더/p001.jpg ~ 에 쪽 순서대로 넣고 dir·count 지정
+       (쪽 순서: 표1 → 표2 → 내지 → 표3 → 표4)
+     - PDF 방식: pdf: 'ebook/파일명.pdf' */
   books: [
-    { id: 'sample', title: '경신 동문회지 (샘플)', issue: '견본호', cover: '', pdf: '' }
+    { id: '2026-summer', title: '아카라카 경신', issue: '2026 여름호', dir: 'ebook/2026-summer/', count: 52, w: 1133, h: 1602 },
+    { id: 'sample', title: '경신 동문회지', issue: '견본(샘플)', pdf: '' }
   ]
 };

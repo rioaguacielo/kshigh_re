@@ -87,9 +87,10 @@
         '<div class="biz-grid">' + bizCards() + '</div></div></section>' +
 
       '<section class="sec"><div class="wrap"><div class="ebook-promo">' +
-        '<div class="book3d"><small>KYUNGSHIN</small><b>경신<br>동문회지</b><span>전자책으로 만나는 동문 소식</span></div>' +
-        '<div><h2>동문회지, 이제 화면에서 넘겨 보세요</h2><p>책장을 넘기듯 동문회지를 읽을 수 있는 전자책 뷰어를 새로 마련했습니다.<br>PC와 휴대폰 모두에서 확대·전체화면으로 볼 수 있습니다.</p>' +
-        '<a class="btn navy" href="ebook.html">전자책 뷰어 열기 →</a></div>' +
+        (K.books[0].count ? '<a class="book3d img" href="ebook.html?book=' + K.books[0].id + '"><img src="' + K.books[0].dir + 'p001.jpg" alt="' + esc(K.books[0].title + ' ' + K.books[0].issue) + ' 표지"></a>'
+          : '<div class="book3d"><small>KYUNGSHIN</small><b>경신<br>동문회지</b><span>전자책으로 만나는 동문 소식</span></div>') +
+        '<div><small style="color:var(--gold);font-weight:700;letter-spacing:.1em">동문회지 「' + esc(K.books[0].title) + '」 ' + esc(K.books[0].issue) + '</small><h2>동문회지, 이제 화면에서 넘겨 보세요</h2><p>책장을 넘기듯 동문회지를 읽을 수 있는 전자책 뷰어를 새로 마련했습니다.<br>PC와 휴대폰 모두에서 확대·전체화면으로 볼 수 있습니다.</p>' +
+        '<a class="btn navy" href="ebook.html?book=' + K.books[0].id + '">최신호 읽기 →</a></div>' +
       '</div></div></section>' +
 
       '<section class="sec gray"><div class="wrap"><div class="sec-h"><h2><small>GALLERY</small>행사앨범</h2><a href="#/board/album">더보기 +</a></div>' +
@@ -122,7 +123,7 @@
       '<div style="margin-top:18px;border-radius:12px;overflow:hidden;border:1px solid var(--line)"><iframe title="지도" src="https://maps.google.com/maps?q=' + encodeURIComponent('서울 종로구 창경궁로 293-1') + '&z=16&output=embed" style="width:100%;height:360px;border:0" loading="lazy"></iframe></div>';
     if (id === 'feeguide' || id === 'feepay') return '<dl class="info-box"><dt>회비 계좌</dt><dd>' + K.footer.bank + '</dd><dt>문의</dt><dd>사무국 ' + K.footer.tel + '</dd></dl><p class="ph" style="margin-top:16px">' + (id === 'feepay' ? '온라인 회비 납부(카드·간편결제) 화면 자리입니다.' : '연회비·종신회비 등 납부 안내 내용을 옮길 자리입니다.') + '</p>';
     if (id === 'members') return '<div class="card" style="display:flex;gap:8px;flex-wrap:wrap"><input style="flex:1;min-width:160px;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="이름 검색"><input style="width:120px;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="기수"><button class="btn navy">검색</button></div><p class="ph" style="margin-top:16px">회원수첩은 로그인한 동문만 볼 수 있습니다.</p>';
-    if (id === 'archive') return '<p>지난 동문회지를 전자책으로 볼 수 있습니다.</p><div class="biz-grid" style="margin-top:16px">' + K.books.map(function (b) { return '<a class="biz" href="ebook.html?book=' + b.id + '"><span class="k">' + esc(b.issue) + '</span><h4>' + esc(b.title) + '</h4><p>전자책으로 보기 →</p></a>'; }).join('') + '</div>';
+    if (id === 'archive') return '<p>지난 동문회지를 전자책으로 볼 수 있습니다.</p><div class="biz-grid" style="margin-top:16px">' + K.books.map(function (b) { return '<a class="biz" href="ebook.html?book=' + b.id + '">' + (b.count ? '<img src="' + b.dir + 'p001.jpg" alt="" style="border-radius:6px;margin-bottom:8px;box-shadow:0 6px 16px rgba(0,0,0,.15)">' : '') + '<span class="k">' + esc(b.issue) + '</span><h4>' + esc(b.title) + '</h4><p>전자책으로 보기 →</p></a>'; }).join('') + '</div>';
     return '<p class="ph">기존 사이트의 「' + s.t + '」 내용을 새 디자인에 맞춰 옮겨 올 자리입니다.</p>';
   }
 
