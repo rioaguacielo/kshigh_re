@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>동문회지 전자책 · 경신총동문회 (리뉴얼 시안)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body{background:#1a2230;color:#fff;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+    .eb-top{display:flex;align-items:center;gap:14px;padding:12px 20px;background:#0b1f38;border-bottom:1px solid #22385a;flex-wrap:wrap}
+    .eb-top a.back{color:#cfd9e5;font-size:14px}
+    .eb-top h1{font-size:17px;font-weight:700}
+    .eb-top select{margin-left:auto;background:#13294a;color:#fff;border:1px solid #2c4870;border-radius:8px;padding:7px 10px;font:inherit;font-size:14px}
+    .eb-top label{background:#c9a45c;color:#1b1407;border-radius:8px;padding:7px 12px;font-size:14px;font-weight:700;cursor:pointer}
+    .eb-top input{display:none}
+    .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:24px 10px;overflow:hidden;position:relative}
+    #book{margin:0 auto;width:100%}
+    .page{background:#fff;color:#1b2430;overflow:hidden}
+    .page img{width:100%;height:100%;object-fit:contain}
+    .pg{padding:9% 10%;height:100%;display:flex;flex-direction:column;font-size:clamp(9px,1.25vw,15px)}
+    .pg h2{color:#0f2a4a;font-size:1.8em;margin-bottom:.6em;border-bottom:2px solid #c9a45c;padding-bottom:.3em}
+    .pg p,.pg li{color:#3d4652;margin-bottom:.6em;line-height:1.7}
+    .pg .no{margin-top:auto;text-align:center;color:#99a3ae;font-size:.85em}
+    .cover{background:linear-gradient(160deg,#0f2a4a,#24527f);color:#fff;justify-content:center;text-align:center}
+    .cover small{color:#e6cf9c;letter-spacing:.3em}
+    .cover b{font-size:3em;line-height:1.2;margin:.4em 0}
+    .cover span{color:#c9d5e3}
+    .cover .line{width:30%;height:2px;background:#c9a45c;margin:1.2em auto}
+    .toc li{display:flex;justify-content:space-between;border-bottom:1px dotted #ccd3db;padding:.4em 0}
+    .ads-pg .ad{width:100%;height:auto;min-height:4.6em;margin-bottom:.8em;border:1px solid #e3e7ec}
+    .ads-pg .ad img{height:4.6em}
+    .ctrl{display:flex;justify-content:center;align-items:center;gap:10px;padding:14px;background:#0b1f38;flex-wrap:wrap}
+    .ctrl button{background:#13294a;color:#fff;border:1px solid #2c4870;border-radius:8px;padding:8px 14px;font-size:14px}
+    .ctrl button:hover{background:#1d3a66}
+    .ctrl .num{min-width:90px;text-align:center;font-size:14px;color:#cfd9e5}
+    .loading{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(26,34,48,.85);font-size:15px;z-index:5}
+    .loading.on{display:flex}
+    .hint{font-size:12px;color:#8fa1b6;text-align:center;padding:0 10px 10px;background:#0b1f38}
+  </style>
+</head>
+<body>
+  <div class="notice-bar">경신총동문회 홈페이지 <b>리뉴얼 시안</b>의 전자책 뷰어 예시입니다. 공식 홈페이지가 아닙니다.</div>
+  <div class="eb-top">
+    <a class="back" href="index.html">← 홈페이지</a>
+    <h1>📖 경신 동문회지 전자책</h1>
+    <select id="bookSel" aria-label="호 선택"></select>
+    <label>PDF 열어보기<input type="file" id="file" accept="application/pdf"></label>
+  </div>
+
+  <div class="stage" id="stage">
+    <div id="book"></div>
+    <div class="loading" id="loading">동문회지를 불러오는 중…</div>
+  </div>
+
+  <div class="ctrl">
+    <button id="first" aria-label="처음">⏮</button>
+    <button id="prev">◀ 이전</button>
+    <span class="num" id="num">-</span>
+    <button id="next">다음 ▶</button>
+    <button id="last" aria-label="끝">⏭</button>
+    <button id="fs">⛶ 전체화면</button>
+  </div>
+  <p class="hint">책장 모서리를 끌거나 ← → 키로 넘길 수 있습니다. 「PDF 열어보기」로 실제 동문회지 PDF를 미리 볼 수 있습니다(파일은 내 컴퓨터에서만 열리고 업로드되지 않습니다).</p>
+
+  <script src="js/lib/page-flip.browser.js"></script>
+  <script src="js/lib/pdf.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ebook.js"></script>
+</body>
+</html>
