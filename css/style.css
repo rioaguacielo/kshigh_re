@@ -85,14 +85,15 @@ button{font:inherit;cursor:pointer;border:0;background:none}
 .sec-h h2{font-size:26px;color:var(--navy)}
 .sec-h h2 small{display:block;font-size:12px;color:var(--gold);letter-spacing:.18em;font-weight:600}
 .sec-h a{font-size:14px;color:var(--sub)}
-.grid-main{display:grid;grid-template-columns:2fr 1fr;gap:28px}
+.grid-main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px}
+.grid-main>*{min-width:0}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
 .tabs{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
 .tabs button{padding:7px 14px;border-radius:20px;font-size:14px;color:var(--sub);background:var(--bg)}
 .tabs button.on{background:var(--navy);color:#fff}
 .list li{display:flex;gap:12px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line)}
 .list li:last-child{border-bottom:0}
-.list .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .list .t:hover{color:var(--navy);text-decoration:underline}
 .list .d{font-size:13px;color:var(--sub);flex-shrink:0}
 .badge{font-size:11px;font-weight:700;color:#fff;background:#d9534f;border-radius:4px;padding:1px 6px}
@@ -197,7 +198,7 @@ button{font:inherit;cursor:pointer;border:0;background:none}
   .quick ul{grid-template-columns:repeat(3,1fr)}
   .quick li:nth-child(3) a{border-right:0}
   .quick li:nth-child(-n+3) a{border-bottom:1px solid var(--line)}
-  .grid-main{grid-template-columns:1fr}
+  .grid-main{grid-template-columns:minmax(0,1fr)}
   .ebook-promo{grid-template-columns:1fr;justify-items:center;text-align:center;padding:30px 20px}
   .subwrap{grid-template-columns:1fr;gap:20px}
   .lnb{display:flex;overflow-x:auto;gap:6px}
