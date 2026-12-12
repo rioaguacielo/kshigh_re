@@ -215,7 +215,7 @@
     return D.map(function (g) {
       var cnt = g.rows.reduce(function (a, r) { return a + r[2].split(',').length; }, 0);
       return '<section class="dir-g"><header><h3>' + g.title + '</h3><span>' + cnt + '명</span></header>' +
-        g.rows.map(function (r) { return '<div class="dir-row"><b>' + r[0] + '</b><em>' + r[1] + '</em><div class="chips">' + chips(r[2]) + '</div></div>'; }).join('') + '</section>';
+        g.rows.map(function (r) { var showRole = g.rows.some(function (x) { return x[1] !== g.rows[0][1]; }); return '<div class="dir-row"><b>' + r[0] + '</b><div class="chips">' + (showRole ? '<em>' + r[1] + '</em>' : '') + chips(r[2]) + '</div></div>'; }).join('') + '</section>';
     }).join('') + '<p class="note-s">역대 회장은 「역대회장」 메뉴에서 볼 수 있습니다. 이름 가운데 글자는 가렸습니다.</p>';
   }
 
