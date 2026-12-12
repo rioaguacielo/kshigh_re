@@ -103,25 +103,80 @@
     }).join('') + '<a class="biz add" href="#/contact"><b>+ 동문사업 등록하기</b><p>동문 업체를 소개하고 하단 동문광고에도 노출하세요</p></a>';
   }
 
-  var BOARDS = { notice: 1, event: 1, jobs: 1, family: 1, free: 1, news: 1, account: 1, fnotice: 1, fbylaws: 1, faccount: 1 };
-  var GALLERY = { album: 1, photo: 1, campus: 1 };
+  var C = window.KSC || {};
+  var MEMBER_ONLY = { family: '경조사', free: '자유게시판', news: '동문회보', account: '회계결산보고', chat: '대화방' };
+
+  function imgs(list, alt) {
+    return (list || []).map(function (u) { return '<img class="doc-img" src="' + u + '" alt="' + alt + '" loading="lazy" referrerpolicy="no-referrer">'; }).join('');
+  }
 
   function boardTable(id) {
-    var rows = id === 'notice' ? K.notices : [];
-    if (!rows.length) return '<table class="tbl"><tr><th>번호</th><th>제목</th><th>작성일</th></tr></table><p class="ph" style="margin-top:16px">기존 사이트 게시글을 옮겨 올 자리입니다.</p>';
-    return '<table class="tbl"><tr><th style="width:70px">번호</th><th>제목</th><th style="width:120px">작성일</th></tr>' +
-      rows.map(function (n, i) { return '<tr><td>' + (n.hot ? '<span class="badge">중요</span>' : rows.length - i) + '</td><td class="l">' + esc(n.t) + '</td><td>' + n.d + '</td></tr>'; }).join('') + '</table>';
+    var bd = (C.boards || {})[id];
+    var rows = bd ? bd.rows : [];
+    if (!rows.length) return '<p class="ph">기존 사이트 게시글을 옮겨 올 자리입니다.</p>';
+    var total = bd.total || rows.length, n = total;
+    return '<p class="count">전체 <b>' + total + '</b>개의 글 · 최근 글 ' + rows.length + '개</p>' +
+      '<table class="tbl"><tr><th style="width:70px">번호</th><th>제목</th><th style="width:120px">작성일</th></tr>' +
+      rows.map(function (r) { return '<tr><td>' + (r.n ? '<span class="badge">공지</span>' : n--) + '</td><td class="l">' + esc(r.t) + '</td><td>' + r.d + '</td></tr>'; }).join('') + '</table>' +
+      (total > rows.length ? '<p class="more-note">지난 글은 기존 사이트에서 함께 옮겨 옵니다.</p>' : '');
+  }
+
+  function gallery(list) {
+    if (!list || !list.length) return '<p class="ph">사진을 옮겨 올 자리입니다.</p>';
+    return '<div class="gallery photos">' + list.map(function (g) {
+      return '<figure><img src="' + g.img + '" alt="' + esc(g.t) + '" loading="lazy" referrerpolicy="no-referrer"><figcaption><b>' + esc(g.t) + '</b><span>' + g.d + '</span></figcaption></figure>';
+    }).join('') + '</div>';
+  }
+
+  function memberOnly(name) {
+    return '<div class="lock"><b>회원 전용 게시판</b><p>「' + name + '」은 동문 회원 정보가 담긴 곳이라 로그인한 동문만 볼 수 있습니다.</p><a class="btn navy" href="#/login">로그인</a></div>';
+  }
+
+  function bylaws(lines) {
+    var h = '<div class="bylaws">';
+    (lines || []).forEach(function (l) {
+      if (/^제\d+장/.test(l)) h += '<h3>' + esc(l) + '</h3>';
+      else if (/^제\d+조/.test(l) && l.length < 40) h += '<h4>' + esc(l) + '</h4>';
+      else h += '<p>' + esc(l) + '</p>';
+    });
+    return h + '</div>';
   }
 
   function subContent(m, s) {
     var id = s.id;
-    if (BOARDS[id]) return boardTable(id);
-    if (GALLERY[id]) return '<div class="gallery">' + [1, 2, 3, 4, 5, 6, 7, 8].map(function () { return '<div>사진</div>'; }).join('') + '</div>';
-    if (id === 'history') return '<ul class="timeline"><li><b>1885</b><span>언더우드 선교사가 세운 학당에서 경신의 역사가 시작됨</span></li><li><b>…</b><span>기존 사이트 연혁 내용을 연도별로 정리해 옮길 예정입니다.</span></li></ul>';
+    if (MEMBER_ONLY[id]) return memberOnly(MEMBER_ONLY[id]);
+    if (id === 'album' || id === 'photo') return gallery(C[id]);
+    if ((C.boards || {})[id]) return boardTable(id);
+    if (id === 'history') return '<p class="lead">1885년 언더우드(원두우) 선교사가 세운 학당에서 시작된 경신의 발자취입니다.</p><ul class="timeline">' +
+      (C.history || []).map(function (h) { return '<li><b>' + h[0] + '</b><span>' + esc(h[1]) + '</span></li>'; }).join('') + '</ul>';
+    if (id === 'motto') return imgs(C.motto && C.motto.imgs, '교훈·교육목표') +
+      '<h3>교육 지표</h3><ul class="check">' + ((C.motto && C.motto.lines) || []).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
+    if (id === 'song') return imgs(C.song, '교가와 상징');
+    if (id === 'campus') return imgs(C.campus, '모교 전경');
+    if (id === 'cheer') return imgs(C.cheer, '응원가');
+    if (id === 'org') return imgs(C.org, '조직도');
+    if (id === 'greeting' && C.greeting) return '<div class="greet">' + (C.greeting.photo ? '<img src="' + C.greeting.photo + '" alt="총동문회장" referrerpolicy="no-referrer">' : '') +
+      '<div>' + C.greeting.paras.map(function (p, i, a) { return '<p' + (i === 0 ? ' class="lead"' : i === a.length - 1 ? ' class="sign"' : '') + '>' + esc(p) + '</p>'; }).join('') + '<p class="sign">경신총동문회장</p></div></div>';
+    if (id === 'officers') return '<div class="officers">' + (C.officers || []).map(function (o) { return '<div class="off"><span>' + o[0] + '</span><b>' + o[2] + '</b><em>' + o[1] + '</em></div>'; }).join('') + '</div>';
+    if (id === 'directors') return (C.directors || []).map(function (g) {
+      return '<h3>' + g.title + '</h3><table class="tbl"><tr><th style="width:80px">기수</th><th style="width:110px">직책</th><th>성명</th></tr>' +
+        g.rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td class="l">' + r[2] + '</td></tr>'; }).join('') + '</table>';
+    }).join('');
+    if (id === 'pastpres') return (C.directors && C.directors[0] ? '<table class="tbl"><tr><th>대수</th><th>기수</th><th>성명</th></tr>' + C.directors[0].rows.slice().sort(function (a, b) { return parseInt(a[1]) - parseInt(b[1]); }).map(function (r) { return '<tr><td>' + r[1] + '</td><td>' + r[0] + '</td><td>' + r[2] + '</td></tr>'; }).join('') + '</table>' : '') + imgs(C.pastpres, '역대회장');
+    if (id === 'bylaws') return bylaws(C.bylaws);
     if (id === 'biz') return '<p>경신 동문이 운영하는 업체입니다. 등록된 업체는 사이트 하단 <b>동문광고</b>에도 흐르며 노출됩니다.</p><div class="biz-grid" style="margin-top:20px">' + bizCards() + '</div>';
-    if (id === 'map') return '<dl class="info-box"><dt>주소</dt><dd>' + K.footer.addr + '</dd><dt>전화</dt><dd>' + K.footer.tel + '</dd><dt>팩스</dt><dd>' + K.footer.fax + '</dd><dt>이메일</dt><dd>' + K.footer.mail + '</dd></dl>' +
-      '<div style="margin-top:18px;border-radius:12px;overflow:hidden;border:1px solid var(--line)"><iframe title="지도" src="https://maps.google.com/maps?q=' + encodeURIComponent('서울 종로구 창경궁로 293-1') + '&z=16&output=embed" style="width:100%;height:360px;border:0" loading="lazy"></iframe></div>';
-    if (id === 'feeguide' || id === 'feepay') return '<dl class="info-box"><dt>회비 계좌</dt><dd>' + K.footer.bank + '</dd><dt>문의</dt><dd>사무국 ' + K.footer.tel + '</dd></dl><p class="ph" style="margin-top:16px">' + (id === 'feepay' ? '온라인 회비 납부(카드·간편결제) 화면 자리입니다.' : '연회비·종신회비 등 납부 안내 내용을 옮길 자리입니다.') + '</p>';
+    if (id === 'map') return '<dl class="info-box"><dt>주소</dt><dd>' + K.footer.addr + '</dd><dt>전화</dt><dd>' + K.footer.tel + '</dd><dt>팩스</dt><dd>' + K.footer.fax + '</dd><dt>이메일</dt><dd>' + K.footer.mail + '</dd>' +
+      (C.transit ? '<dt>지하철</dt><dd>' + C.transit.subway.join(', ') + '</dd><dt>버스 정류장</dt><dd>' + C.transit.bus.join(', ') + '</dd>' : '') + '</dl>' +
+      '<div style="margin-top:18px;border-radius:12px;overflow:hidden;border:1px solid var(--line)"><iframe title="지도" src="https://maps.google.com/maps?q=' + encodeURIComponent('서울 종로구 창경궁로 293-1') + '&output=embed" width="100%" height="340" style="border:0" loading="lazy"></iframe></div>' +
+      (C.parking ? '<h3>주변 주차장</h3><ul class="check">' + C.parking.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '');
+    if (id === 'feeguide' || id === 'feepay') {
+      var f = C.fee || { guide: [], kinds: [] };
+      return '<div class="fee-cards">' + f.kinds.map(function (k) { return '<div><span>' + k[0] + '</span><b>' + k[1] + '</b></div>'; }).join('') + '</div>' +
+        '<dl class="info-box"><dt>입금 계좌</dt><dd>' + K.footer.bank + '</dd><dt>문의</dt><dd>사무국 ' + K.footer.tel + '</dd></dl>' +
+        (f.note ? '<p class="more-note">※ ' + f.note + '</p>' : '') +
+        (id === 'feeguide' ? '<h3>회비 납부 안내</h3><ol class="num">' + f.guide.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ol>' :
+          '<div class="lock"><b>온라인 회비 납부</b><p>로그인하면 카드·휴대폰으로 회비를 내고 납부 내역을 바로 확인할 수 있습니다.</p><a class="btn navy" href="#/login">로그인</a></div>');
+    }
     if (id === 'members') return '<div class="card" style="display:flex;gap:8px;flex-wrap:wrap"><input style="flex:1;min-width:160px;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="이름 검색"><input style="width:120px;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="기수"><button class="btn navy">검색</button></div><p class="ph" style="margin-top:16px">회원수첩은 로그인한 동문만 볼 수 있습니다.</p>';
     if (id === 'archive') return '<p>지난 동문회지를 전자책으로 볼 수 있습니다.</p><div class="biz-grid" style="margin-top:16px">' + K.books.map(function (b) { return '<a class="biz" href="ebook.html?book=' + b.id + '">' + (b.count ? '<img src="' + b.dir + 'p001.jpg" alt="" style="border-radius:6px;margin-bottom:8px;box-shadow:0 6px 16px rgba(0,0,0,.15)">' : '') + '<span class="k">' + esc(b.issue) + '</span><h4>' + esc(b.title) + '</h4><p>전자책으로 보기 →</p></a>'; }).join('') + '</div>';
     return '<p class="ph">기존 사이트의 「' + s.t + '」 내용을 새 디자인에 맞춰 옮겨 올 자리입니다.</p>';
@@ -172,7 +227,8 @@
     if (tabs) tabs.onclick = function (e) {
       var b = e.target.closest('button'); if (!b) return;
       tabs.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
-      $('#tabBody').innerHTML = b.dataset.k === 'notice' ? noticeList(K.notices) : '<p class="empty">기존 사이트 게시글을 옮겨 올 자리입니다.</p>';
+      var k = b.dataset.k, bd = (C.boards || {})[k];
+      $('#tabBody').innerHTML = k === 'notice' ? noticeList(K.notices) : k === 'family' ? '<p class="empty">경조사는 로그인한 동문만 볼 수 있습니다.</p>' : bd ? noticeList(bd.rows.slice(0, 7).map(function (r) { return { t: r.t, d: r.d, hot: r.n }; })) : '<p class="empty">기존 사이트 게시글을 옮겨 올 자리입니다.</p>';
     };
   }
   window.addEventListener('hashchange', function () { if (location.hash !== '#top') route(); });
