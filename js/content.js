@@ -944,5 +944,116 @@ window.KSC = {
    "78회",
    "황*효"
   ]
+ ],
+ "motto2": {
+  "motto": "기독적 인격",
+  "goals": [
+   "학생중심의 학습 활동을 실천하는 학교 교육",
+   "자율화. 다양화. 특성화된 학교 교육",
+   "현장 체험을 중시하는 학교 교육",
+   "학생의 소질을 계발하여 잠재력을 발현시키는 학교 교육",
+   "학교 구성원이 공동체 의식을 갖고 자율과 책임을 다하는 학교 풍토",
+   "지.덕.체의 조화로운 성장의 극대화를 보장하는 학교 교육",
+   "교사의 교과 연구를 최우선으로 지원하는 학교 조직.운영",
+   "교육에 대한 열정과 상호 신뢰가 구축되는 학교 풍토"
+  ],
+  "guide": [
+   [
+    "자율과 참여의 학교 공동체",
+    [
+     "교사 문화, 학교 조직의 개혁",
+     "자율과 민주를 배우는 학생 자치 활동",
+     "학부모의 학교 참여"
+    ]
+   ],
+   [
+    "학생 중심의 교육 과정 운영",
+    [
+     "학생의 다양성을 존중하는 교육 과정 운영",
+     "학습자의 자기주도적 학습 능력 배양",
+     "독서 교육의 활성화",
+     "컴퓨터와 함께하는 정보화 교육"
+    ]
+   ],
+   [
+    "학교 안팎의 학습 활동",
+    [
+     "다양한 체험 학습의 일상적 실천",
+     "방과후 활동과 함께하는 인성 교육"
+    ]
+   ],
+   [
+    "다양한 능력의 신뢰성있는 평가",
+    [
+     "내실있는 수행평가의 정착",
+     "수행평가의 신뢰성 확보"
+    ]
+   ],
+   [
+    "전문성을 높이는 인사관리와 교원 연수",
+    [
+     "교원 인사 제도의 개선",
+     "교원 연수 기회 확대와 연수 방법의 개선",
+     "자율 연수의 활성화",
+     "교과 연구 공모제의 지속 실시",
+     "학년.교화 담임의 전문성과 책무성 향상"
+    ]
+   ]
+  ]
+ },
+ "scores": {
+  "song": {
+   "img": "https://kyungshin.com/common/cmnFile/thumbnail.do?encSvrFileNm=9ff9471b87b10f919ab7991705ccb07313da99d0cdfe38809cd18e15db484fe2dcf745bce34af8667102a55f7635e8381780a7fed4fda1df4a736d63d476f3bf4646bea43d49053918b598baf8fcbc5d&width=1500&height=20000",
+   "meta": "스코틀랜드 민요 · 정지영 작사"
+  },
+  "cheer": {
+   "img": "https://kyungshin.com/common/cmnFile/thumbnail.do?encSvrFileNm=9ff9471b87b10f919ab7991705ccb07313da99d0cdfe38809cd18e15db484fe2a335a44efd3d2c9043e16dda06ba0a2dac12fbf28de6a910db46e8ce96bad470e9f6a6f41d58f093f0e17b3a4b1e6bdc&width=1500&height=20000",
+   "meta": "트럼펫 솔로와 노래"
+  }
+ },
+ "symbols": [
+  {
+   "k": "교표",
+   "v": "경신 교표",
+   "img": "https://kyungshin.com/common/cmnFile/thumbnail.do?encSvrFileNm=9ff9471b87b10f919ab7991705ccb07313da99d0cdfe38809cd18e15db484fe2dcf745bce34af8667102a55f7635e8380e4e19c7f4a3c63213f308e66a45f8634646bea43d49053918b598baf8fcbc5d&width=1500&height=20000"
+  },
+  {
+   "k": "교화",
+   "v": "장미",
+   "img": "https://kyungshin.com/common/cmnFile/thumbnail.do?encSvrFileNm=9ff9471b87b10f919ab7991705ccb07313da99d0cdfe38809cd18e15db484fe2dcf745bce34af8667102a55f7635e8385e6adc918a546007b5efdcaac0b80fd54646bea43d49053918b598baf8fcbc5d&width=1500&height=20000"
+  },
+  {
+   "k": "교목",
+   "v": "느티나무",
+   "img": "https://kyungshin.com/common/cmnFile/thumbnail.do?encSvrFileNm=9ff9471b87b10f919ab7991705ccb07313da99d0cdfe38809cd18e15db484fe2dcf745bce34af8667102a55f7635e838f94b86dd2c1dc4de4ae043551999de134646bea43d49053918b598baf8fcbc5d&width=1500&height=20000"
+  },
+  {
+   "k": "교수",
+   "v": "독수리",
+   "img": "https://kyungshin.com/common/cmnFile/thumbnail.do?encSvrFileNm=9ff9471b87b10f919ab7991705ccb07313da99d0cdfe38809cd18e15db484fe2dcf745bce34af8667102a55f7635e8386f394a8e568c480dfc3f4bd2318e0b914646bea43d49053918b598baf8fcbc5d&width=1500&height=20000"
+  }
+ ],
+ "emblem": "https://kyungshin.com/common/cmnFile/image.do?encSvrFileNm=9ff9471b87b10f919ab7991705ccb073e2f5eca1ef445d7fe56d08d8acbfe5d38c8c492a13f60009896bd18c3ccd4edf4982d9aadc5375e435ac41d6e97dbe81ec830cb60d34d409484ccb3ff65d477d0eaf087690d32a8ac2fe6ff31d154acc",
+ "eras": [
+  [
+   "1885 – 1908",
+   "개교와 뿌리",
+   "정동에서 시작해 연지동으로, 경신학교라는 이름을 얻기까지"
+  ],
+  [
+   "1941 – 1964",
+   "혜화동 시대를 열다",
+   "정릉동을 거쳐 지금의 혜화동 교지에 자리 잡고 학교법인을 세우다"
+  ],
+  [
+   "1972 – 1999",
+   "100년 학교의 성장",
+   "개교 90주년, 도서관 준공, 경신사 발간"
+  ],
+  [
+   "2001 – 2014",
+   "새 세기의 경신",
+   "국제 교류와 시설 확충, 동문 교장 시대"
+  ]
  ]
 };

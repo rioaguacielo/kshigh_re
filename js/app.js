@@ -142,18 +142,67 @@
     return h + '</div>';
   }
 
+  function historyView() {
+    var H = C.history || [], E = C.eras || [];
+    var key = { '1885': 1, '1905': 1, '1955.04.01': 1, '1976.10.16': 1, '2003.11.14': 1 };
+    function era(y) { y = parseInt(y, 10); return y <= 1910 ? 0 : y <= 1970 ? 1 : y <= 2000 ? 2 : 3; }
+    var yrs = new Date().getFullYear() - 1885;
+    var h = '<div class="hist-hero"><div><span>SINCE 1885</span><h3>' + yrs + '년, 경신이 걸어온 길</h3><p>1885년 언더우드(원두우) 선교사가 세운 학당에서 시작해, 정동·연지동·정릉동을 거쳐 혜화동에 이르기까지.</p></div>' +
+      '<dl><div><dt>개교</dt><dd>1885</dd></div><div><dt>교명 제정</dt><dd>1905</dd></div><div><dt>혜화동 이전</dt><dd>1955</dd></div></dl></div>';
+    h += '<nav class="era-nav">' + E.map(function (e, i) { return '<a href="javascript:void(0)" data-era="' + i + '"><b>' + e[0] + '</b>' + e[1] + '</a>'; }).join('') + '</nav>';
+    E.forEach(function (e, i) {
+      var items = H.filter(function (x) { return era(x[0]) === i; });
+      h += '<section class="era" id="era' + i + '"><header><span>' + e[0] + '</span><h3>' + e[1] + '</h3><p>' + e[2] + '</p></header><ol class="tl">' +
+        items.map(function (x) {
+          var d = x[0].split('.'), y = d[0], md = d.slice(1).join('.');
+          return '<li class="' + (key[x[0]] ? 'key' : '') + '"><div class="when"><b>' + y + '</b>' + (md ? '<small>' + md + '</small>' : '') + '</div><div class="what">' + esc(x[1]).replace(' / ', '<br>') + '</div></li>';
+        }).join('') + '</ol></section>';
+    });
+    return h;
+  }
+
+  function mottoView() {
+    var M = C.motto2 || {};
+    return '<div class="motto-hero"><span>校訓 · 교훈</span><strong>' + esc(M.motto || '') + '</strong><p>1885년부터 이어 온 경신 교육의 바탕입니다</p></div>' +
+      '<h3 class="sec-t">교육목표</h3><ol class="goal-grid">' + (M.goals || []).map(function (g, i) { return '<li><em>' + ('0' + (i + 1)).slice(-2) + '</em><span>' + esc(g) + '</span></li>'; }).join('') + '</ol>' +
+      '<h3 class="sec-t">생활지도의 기본방향</h3><div class="guide">' + (M.guide || []).map(function (g, i) {
+        return '<div class="gd"><div class="gd-h"><em>' + (i + 1) + '</em><b>' + esc(g[0]) + '</b></div><ul>' + g[1].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+      }).join('') + '</div>';
+  }
+
+  function scoreCard(sc, title, cls) {
+    if (!sc) return '';
+    return '<figure class="score ' + (cls || '') + '"><figcaption><b>' + title + '</b><span>' + esc(sc.meta) + '</span></figcaption>' +
+      '<button class="score-img" data-zoom="' + sc.img + '" aria-label="' + title + ' 악보 크게 보기"><span class="crop"><img src="' + sc.img + '" alt="' + title + ' 악보" referrerpolicy="no-referrer"></span></button>' +
+      '<p class="zoom-hint">악보를 누르면 크게 볼 수 있습니다</p></figure>';
+  }
+
+  function songView() {
+    return scoreCard((C.scores || {}).song, '경신 교가', 'song') +
+      '<h3 class="sec-t">경신의 상징</h3><div class="symbols">' + (C.symbols || []).map(function (s) {
+        return '<div class="sym"><div class="ph-crop"><img src="' + s.img + '" alt="' + s.k + ' ' + s.v + '" referrerpolicy="no-referrer"></div><span>' + s.k + '</span><b>' + s.v + '</b></div>';
+      }).join('') + '</div>';
+  }
+
+  function openZoom(src) {
+    var z = document.createElement('div'); z.className = 'zoom';
+    z.innerHTML = '<img src="' + src + '" alt="" referrerpolicy="no-referrer"><button aria-label="닫기">×</button>';
+    z.onclick = function () { z.remove(); };
+    document.body.appendChild(z);
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-zoom]'); if (b) openZoom(b.dataset.zoom); });
+  document.addEventListener('click', function (e) { var a = e.target.closest('[data-era]'); if (a) { var el = document.getElementById('era' + a.dataset.era); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' }); } });
+
   function subContent(m, s) {
     var id = s.id;
     if (MEMBER_ONLY[id]) return memberOnly(MEMBER_ONLY[id]);
     if (id === 'album' || id === 'photo') return gallery(C[id]);
     if ((C.boards || {})[id]) return boardTable(id);
-    if (id === 'history') return '<p class="lead">1885년 언더우드(원두우) 선교사가 세운 학당에서 시작된 경신의 발자취입니다.</p><ul class="timeline">' +
-      (C.history || []).map(function (h) { return '<li><b>' + h[0] + '</b><span>' + esc(h[1]) + '</span></li>'; }).join('') + '</ul>';
-    if (id === 'motto') return imgs(C.motto && C.motto.imgs, '교훈·교육목표') +
-      '<h3>교육 지표</h3><ul class="check">' + ((C.motto && C.motto.lines) || []).map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
-    if (id === 'song') return imgs(C.song, '교가와 상징');
+    if (id === 'history') return historyView();
+    if (id === 'motto') return mottoView();
+    if (id === 'song') return songView();
     if (id === 'campus') return imgs(C.campus, '모교 전경');
-    if (id === 'cheer') return imgs(C.cheer, '응원가');
+    if (id === 'cheer') return scoreCard((C.scores || {}).cheer, '경신 응원가', 'cheer');
     if (id === 'org') return imgs(C.org, '조직도');
     if (id === 'greeting' && C.greeting) return '<div class="greet">' + (C.greeting.photo ? '<img src="' + C.greeting.photo + '" alt="총동문회장" referrerpolicy="no-referrer">' : '') +
       '<div>' + C.greeting.paras.map(function (p, i, a) { return '<p' + (i === 0 ? ' class="lead"' : i === a.length - 1 ? ' class="sign"' : '') + '>' + esc(p) + '</p>'; }).join('') + '<p class="sign">경신총동문회장</p></div></div>';

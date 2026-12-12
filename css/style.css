@@ -234,3 +234,93 @@ button{font:inherit;cursor:pointer;border:0;background:none}
 .fee-cards div{background:var(--navy);color:#fff;border-radius:12px;padding:20px}
 .fee-cards span{display:block;font-size:13px;opacity:.75}.fee-cards b{font-size:20px}
 @media (max-width:720px){.greet{grid-template-columns:1fr}.greet img{max-width:220px}}
+
+/* ── 연혁 ── */
+.hist-hero{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:18px;padding:36px 38px;position:relative;overflow:hidden;margin-bottom:22px}
+.hist-hero:after{content:"1885";position:absolute;right:-10px;bottom:-40px;font-size:150px;font-weight:800;color:rgba(255,255,255,.05);letter-spacing:-.04em;pointer-events:none}
+.hist-hero span{font-size:12px;letter-spacing:.2em;color:var(--gold2);font-weight:600}
+.hist-hero h3{color:#fff!important;font-size:28px!important;margin:8px 0 10px!important}
+.hist-hero p{color:rgba(255,255,255,.78)!important;margin:0!important}
+.hist-hero dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative;z-index:1}
+.hist-hero dl div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 10px;text-align:center}
+.hist-hero dt{font-size:12px;color:rgba(255,255,255,.65)}.hist-hero dd{font-size:24px;font-weight:800;color:var(--gold2)}
+.era-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:34px;position:sticky;top:76px;z-index:5;background:#fff;padding:8px 0}
+.era-nav a{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--sub);transition:.2s}
+.era-nav a b{display:block;color:var(--navy);font-size:14px}
+.era-nav a:hover{border-color:var(--gold);background:#fffaf0}
+.era{margin-bottom:42px}
+.era header{border-left:4px solid var(--gold);padding:2px 0 2px 16px;margin-bottom:18px}
+.era header span{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.05em}
+.era header h3{margin:2px 0 4px!important;font-size:22px!important}
+.era header p{font-size:14px;color:var(--sub)!important;margin:0!important}
+.tl{list-style:none;position:relative;margin-left:8px;padding:0}
+.tl:before{content:"";position:absolute;left:96px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--gold2),var(--line))}
+.tl li{display:grid;grid-template-columns:96px 1fr;gap:0;position:relative;padding:10px 0;animation:tlIn .5s both}
+.tl li:nth-child(2){animation-delay:.05s}.tl li:nth-child(3){animation-delay:.1s}.tl li:nth-child(4){animation-delay:.15s}.tl li:nth-child(n+5){animation-delay:.2s}
+.tl .when{padding-right:22px;text-align:right}
+.tl .when b{display:block;font-size:20px;color:var(--navy);line-height:1.2}
+.tl .when small{font-size:12px;color:var(--sub)}
+.tl .what{position:relative;margin-left:22px;background:var(--bg);border-radius:10px;padding:12px 16px;color:#33404d;font-size:15px}
+.tl .what:before{content:"";position:absolute;left:-29px;top:16px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--gold)}
+.tl li.key .what{background:#fff;border:1px solid var(--gold2);box-shadow:0 8px 22px rgba(15,42,74,.08);font-weight:600;color:var(--navy)}
+.tl li.key .what:before{background:var(--gold);width:16px;height:16px;left:-31px;top:14px;box-shadow:0 0 0 5px rgba(201,164,92,.2)}
+.tl li.key .when b{color:var(--gold)}
+@keyframes tlIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ── 교훈 ── */
+.motto-hero{text-align:center;background:radial-gradient(circle at 50% 0,#1d4676,var(--navy) 70%);color:#fff;border-radius:18px;padding:52px 24px 46px;margin-bottom:38px;position:relative;overflow:hidden}
+.motto-hero:before,.motto-hero:after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(230,207,156,.18);border-radius:50%}
+.motto-hero:before{left:-80px;top:-90px}.motto-hero:after{right:-70px;bottom:-110px}
+.motto-hero span{font-size:13px;letter-spacing:.3em;color:var(--gold2)}
+.motto-hero strong{display:block;font-size:52px;font-weight:800;letter-spacing:.08em;margin:12px 0 10px;background:linear-gradient(180deg,#fff,#e6cf9c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.motto-hero p{color:rgba(255,255,255,.7)!important;margin:0!important}
+.sec-t{display:flex;align-items:center;gap:10px;font-size:20px!important;margin:8px 0 16px!important}
+.sec-t:before{content:"";width:6px;height:22px;border-radius:3px;background:var(--gold)}
+.goal-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:40px}
+.goal-grid li{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:16px 18px;transition:.2s;background:#fff}
+.goal-grid li:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,42,74,.07)}
+.goal-grid em{font-style:normal;font-weight:800;font-size:20px;color:var(--gold);min-width:30px}
+.goal-grid span{color:#2d3946}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.gd{background:var(--bg);border-radius:14px;padding:20px}
+.gd-h{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.gd-h em{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font-size:13px;font-weight:700;flex-shrink:0}
+.gd-h b{color:var(--navy);font-size:16px;line-height:1.35}
+.gd ul{padding:0}.gd li{font-size:14px;color:#3d4652;padding:5px 0 5px 14px;position:relative}
+.gd li:before{content:"–";position:absolute;left:0;color:var(--gold)}
+
+/* ── 교가·응원가 악보 ── */
+.score{max-width:760px;margin:0 auto 36px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(15,42,74,.08);overflow:hidden}
+.score figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 24px;background:var(--navy);color:#fff}
+.score figcaption b{font-size:20px}.score figcaption span{font-size:13px;color:var(--gold2)}
+.score-img{display:block;width:100%;padding:24px 28px 8px;background:#fff;cursor:zoom-in}
+.score-img img{width:100%;margin:0 auto;filter:grayscale(1) contrast(1.25) brightness(1.04);mix-blend-mode:multiply}
+.score-img .crop{display:block;overflow:hidden}
+.score.song .score-img{max-width:560px;margin:0 auto}
+.score.song .crop img{width:110%;max-width:none;margin:-1.5% 0 -10% -2%}
+.zoom-hint{text-align:center;font-size:12px;color:var(--sub)!important;padding:0 0 16px;margin:0!important}
+.symbols{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sym{text-align:center;border:1px solid var(--line);border-radius:14px;padding:16px 12px 18px;background:#fff}
+.ph-crop{aspect-ratio:1;overflow:hidden;border-radius:10px;margin-bottom:12px;background:var(--bg)}
+.ph-crop img{width:100%;height:118%;object-fit:cover;object-position:top}
+.sym span{display:block;font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.1em}
+.sym b{font-size:17px;color:var(--navy)}
+.zoom{position:fixed;inset:0;background:rgba(8,18,32,.88);z-index:200;display:grid;place-items:center;padding:24px;cursor:zoom-out;animation:tlIn .2s}
+.zoom img{max-width:min(1100px,96vw);max-height:92vh;background:#fff;border-radius:8px;padding:12px}
+.zoom button{position:absolute;top:14px;right:20px;color:#fff;font-size:34px}
+
+/* ── 로고 ── */
+.logo .mark{width:48px;height:48px;border-radius:0;background:none;overflow:visible}
+.logo .mark img{position:static;width:48px;height:48px;object-fit:contain;background:none}
+.logo .mark i{display:none}
+.logo .mark.noimg{background:var(--navy);border-radius:12px}.logo .mark.noimg i{display:block}
+
+@media (max-width:860px){
+  .hist-hero{grid-template-columns:1fr;padding:28px 22px}.hist-hero h3{font-size:23px!important}
+  .era-nav{grid-template-columns:repeat(2,1fr);position:static}
+  .tl:before{left:70px}.tl li{grid-template-columns:70px 1fr}.tl .when{padding-right:16px}.tl .when b{font-size:17px}
+  .tl .what{margin-left:18px}.tl .what:before{left:-25px}.tl li.key .what:before{left:-27px}
+  .goal-grid{grid-template-columns:1fr}.motto-hero strong{font-size:38px}
+  .symbols{grid-template-columns:repeat(2,1fr)}
+  .score-img{padding:16px 12px 6px}
+}
