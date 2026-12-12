@@ -94,7 +94,7 @@
       '</div></div></section>' +
 
       '<section class="sec gray"><div class="wrap"><div class="sec-h"><h2><small>GALLERY</small>행사앨범</h2><a href="#/board/album">더보기 +</a></div>' +
-        '<div class="gallery">' + [1, 2, 3, 4].map(function () { return '<div>행사 사진</div>'; }).join('') + '</div></div></section>';
+        gallery((C.album || []).filter(function (g, i, a) { return a.findIndex(function (x) { return x.t === g.t; }) === i; }).slice(0, 4)) + '</div></section>';
   }
 
   function bizCards() {
