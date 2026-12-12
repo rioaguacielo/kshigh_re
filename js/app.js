@@ -193,6 +193,58 @@
   document.addEventListener('click', function (e) { var b = e.target.closest('[data-zoom]'); if (b) openZoom(b.dataset.zoom); });
   document.addEventListener('click', function (e) { var a = e.target.closest('[data-era]'); if (a) { var el = document.getElementById('era' + a.dataset.era); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' }); } });
 
+  function greetingView() {
+    var G = C.greeting; if (!G) return '';
+    var body = G.paras.slice(1, -1);
+    return '<article class="letter"><div class="letter-top"><img src="' + (C.emblem || G.photo) + '" alt="경신 교표" referrerpolicy="no-referrer"><div><span>GREETING</span><h3>' + esc(G.paras[0]) + '</h3></div></div>' +
+      '<blockquote>‘총동문회 활성화’를 최우선 과제로 삼겠습니다.</blockquote>' +
+      body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+      '<footer><span>' + esc(G.paras[G.paras.length - 1]) + '</span><b>경신중·고등학교 총동문회장</b></footer></article>';
+  }
+
+  function officersView() {
+    return '<p class="lead-s">2026년 총동문회를 이끄는 회장단입니다.</p><div class="off-grid">' + (C.officers || []).map(function (o, i) {
+      return '<div class="off2' + (i === 0 ? ' head' : '') + '"><div class="av">' + o[2].charAt(0) + '</div><span>' + o[0] + '</span><b>' + o[2] + '</b><em>' + o[1] + ' 졸업</em></div>';
+    }).join('') + '</div><p class="note-s">개인정보 보호를 위해 이름 가운데 글자를 가렸습니다.</p>';
+  }
+
+  function chips(names) { return names.split(',').map(function (n) { return '<i>' + esc(n.trim()) + '</i>'; }).join(''); }
+
+  function directorsView() {
+    var D = (C.directors || []).slice(1);
+    return D.map(function (g) {
+      var cnt = g.rows.reduce(function (a, r) { return a + r[2].split(',').length; }, 0);
+      return '<section class="dir-g"><header><h3>' + g.title + '</h3><span>' + cnt + '명</span></header>' +
+        g.rows.map(function (r) { return '<div class="dir-row"><b>' + r[0] + '</b><em>' + r[1] + '</em><div class="chips">' + chips(r[2]) + '</div></div>'; }).join('') + '</section>';
+    }).join('') + '<p class="note-s">역대 회장은 「역대회장」 메뉴에서 볼 수 있습니다. 이름 가운데 글자는 가렸습니다.</p>';
+  }
+
+  function pastpresView() {
+    var R = (C.directors && C.directors[0] ? C.directors[0].rows : []).slice().sort(function (a, b) { return parseInt(a[1]) - parseInt(b[1]); });
+    return '<p class="lead-s">경신총동문회를 이끌어 온 역대 회장입니다.</p><div class="pres-grid">' + R.map(function (r) {
+      return '<div class="pres"><span>' + r[1].replace(' 회장', '') + '</span><b>' + r[2] + '</b><em>' + r[0] + '</em></div>';
+    }).join('') + '</div>';
+  }
+
+  function orgView() {
+    return '<div class="org">' +
+      '<div class="org-row"><div class="node side">역대회장</div><div class="node top">총동문회장</div><div class="node side alt">명예회장</div></div>' +
+      '<div class="org-row"><div class="sp"></div><div class="node">수석부회장</div><div class="node side alt2">감사</div></div>' +
+      '<div class="org-row"><div class="sp"></div><div class="node">사무총장</div><div class="sp"></div></div>' +
+      '<div class="org-row"><div class="sp"></div><div class="node light">간사</div><div class="sp"></div></div></div>' +
+      '<dl class="org-desc"><div><dt>총동문회장</dt><dd>본회를 대표하고 회무를 총괄합니다.</dd></div><div><dt>수석부회장</dt><dd>회장을 보좌하고, 회장이 궐위되면 직무를 대행합니다.</dd></div><div><dt>감사</dt><dd>본회의 운영과 회계를 감사합니다.</dd></div><div><dt>사무총장</dt><dd>회장을 보좌하며 회무 전반을 관장합니다.</dd></div><div><dt>명예회장</dt><dd>직전 회장이 맡아 회장의 직무에 협조하고 자문합니다.</dd></div><div><dt>역대회장</dt><dd>임기를 마친 역대 회장은 당연직 고문이 됩니다.</dd></div></dl>';
+  }
+
+  function bylawsView(lines) {
+    var ch = [], cur = null;
+    (lines || []).forEach(function (l) { if (/^제\d+장/.test(l)) { cur = { t: l.replace(/\s/g, '').replace(/^(제\d+장)/, '$1 '), items: [] }; ch.push(cur); } else if (cur) cur.items.push(l); });
+    return '<p class="lead-s">총 ' + ch.length + '장으로 이루어진 경신총동문회 회칙입니다. 장 제목을 누르면 내용이 펼쳐집니다.</p><div class="acc">' + ch.map(function (c, i) {
+      return '<details' + (i === 0 ? ' open' : '') + '><summary>' + esc(c.t) + '</summary><div>' + c.items.map(function (l) {
+        return /^제\d+조/.test(l) && l.length < 40 ? '<h4>' + esc(l) + '</h4>' : '<p>' + esc(l) + '</p>';
+      }).join('') + '</div></details>';
+    }).join('') + '</div>';
+  }
+
   function subContent(m, s) {
     var id = s.id;
     if (MEMBER_ONLY[id]) return memberOnly(MEMBER_ONLY[id]);
@@ -203,16 +255,12 @@
     if (id === 'song') return songView();
     if (id === 'campus') return imgs(C.campus, '모교 전경');
     if (id === 'cheer') return scoreCard((C.scores || {}).cheer, '경신 응원가', 'cheer');
-    if (id === 'org') return imgs(C.org, '조직도');
-    if (id === 'greeting' && C.greeting) return '<div class="greet">' + (C.greeting.photo ? '<img src="' + C.greeting.photo + '" alt="총동문회장" referrerpolicy="no-referrer">' : '') +
-      '<div>' + C.greeting.paras.map(function (p, i, a) { return '<p' + (i === 0 ? ' class="lead"' : i === a.length - 1 ? ' class="sign"' : '') + '>' + esc(p) + '</p>'; }).join('') + '<p class="sign">경신총동문회장</p></div></div>';
-    if (id === 'officers') return '<div class="officers">' + (C.officers || []).map(function (o) { return '<div class="off"><span>' + o[0] + '</span><b>' + o[2] + '</b><em>' + o[1] + '</em></div>'; }).join('') + '</div>';
-    if (id === 'directors') return (C.directors || []).map(function (g) {
-      return '<h3>' + g.title + '</h3><table class="tbl"><tr><th style="width:80px">기수</th><th style="width:110px">직책</th><th>성명</th></tr>' +
-        g.rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td class="l">' + r[2] + '</td></tr>'; }).join('') + '</table>';
-    }).join('');
-    if (id === 'pastpres') return (C.directors && C.directors[0] ? '<table class="tbl"><tr><th>대수</th><th>기수</th><th>성명</th></tr>' + C.directors[0].rows.slice().sort(function (a, b) { return parseInt(a[1]) - parseInt(b[1]); }).map(function (r) { return '<tr><td>' + r[1] + '</td><td>' + r[0] + '</td><td>' + r[2] + '</td></tr>'; }).join('') + '</table>' : '') + imgs(C.pastpres, '역대회장');
-    if (id === 'bylaws') return bylaws(C.bylaws);
+    if (id === 'org') return orgView();
+    if (id === 'greeting') return greetingView();
+    if (id === 'officers') return officersView();
+    if (id === 'directors') return directorsView();
+    if (id === 'pastpres') return pastpresView();
+    if (id === 'bylaws') return bylawsView(C.bylaws);
     if (id === 'biz') return '<p>경신 동문이 운영하는 업체입니다. 등록된 업체는 사이트 하단 <b>동문광고</b>에도 흐르며 노출됩니다.</p><div class="biz-grid" style="margin-top:20px">' + bizCards() + '</div>';
     if (id === 'map') return '<dl class="info-box"><dt>주소</dt><dd>' + K.footer.addr + '</dd><dt>전화</dt><dd>' + K.footer.tel + '</dd><dt>팩스</dt><dd>' + K.footer.fax + '</dd><dt>이메일</dt><dd>' + K.footer.mail + '</dd>' +
       (C.transit ? '<dt>지하철</dt><dd>' + C.transit.subway.join(', ') + '</dd><dt>버스 정류장</dt><dd>' + C.transit.bus.join(', ') + '</dd>' : '') + '</dl>' +
