@@ -324,3 +324,5 @@ button{font:inherit;cursor:pointer;border:0;background:none}
   .symbols{grid-template-columns:repeat(2,1fr)}
   .score-img{padding:16px 12px 6px}
 }
+.sec .gallery.photos{grid-template-columns:repeat(4,1fr)}
+@media (max-width:860px){.sec .gallery.photos{grid-template-columns:repeat(2,1fr)}}
