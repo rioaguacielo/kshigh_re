@@ -46,6 +46,10 @@
     .ctrl .num{min-width:90px;text-align:center;font-size:14px;color:#cfd9e5}
     .loading{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(26,34,48,.85);font-size:15px;z-index:5}
     .loading.on{display:flex}
+    body.fsmode .notice-bar,body.fsmode .eb-top,body.fsmode .hint{display:none}
+    body.fsmode .stage{padding:8px 4px}
+    body.fsmode .ctrl{padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+    @media (max-width:600px){.ctrl{gap:6px}.ctrl button{padding:7px 10px;font-size:13px}.ctrl .num{min-width:60px}}
     .hint{font-size:12px;color:#8fa1b6;text-align:center;padding:0 10px 10px;background:#0b1f38}
   </style>
 </head>
@@ -76,6 +80,6 @@
   <script src="js/lib/page-flip.browser.js"></script>
   <script src="js/lib/pdf.min.js"></script>
   <script src="js/data.js"></script>
-  <script src="js/ebook.js"></script>
+  <script src="js/ebook.js?v=20261212h"></script>
 </body>
 </html>

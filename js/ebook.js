@@ -43,7 +43,9 @@
     flip.on('flip', upd); flip.on('changeOrientation', upd); upd();
   }
 
+  var rebuild = null;
   function showHTML(pages) {
+    rebuild = function () { showHTML(pages); };
     W = 560; H = 790;
     var el = freshBook();
     el.innerHTML = pages.map(function (p) { return '<div class="page">' + p + '</div>'; }).join('');
@@ -67,10 +69,8 @@
         });
       })(i);
       return chain.then(function () {
-        var el = freshBook();
-        flip = new St.PageFlip(el, opts());
-        flip.loadFromImages(urls);
-        bind();
+        rebuild = function () { var el = freshBook(); flip = new St.PageFlip(el, opts()); flip.loadFromImages(urls); bind(); };
+        rebuild();
       });
     }).catch(function (err) {
       alert('PDF를 열 수 없습니다: ' + err.message);
@@ -81,6 +81,7 @@
 
   /* 쪽 이미지로 된 동문회지 — 보이는 쪽만 그때그때 불러옴(lazy) */
   function showImages(b) {
+    rebuild = function () { showImages(b); };
     W = b.w || 1133; H = b.h || 1602;
     var el = freshBook(), html = '';
     for (var i = 1; i <= b.count; i++)
@@ -119,10 +120,35 @@
     if (flip.getOrientation && flip.getOrientation() === 'landscape' && i > 0 && i < n - 1) txt = (i + 1) + '–' + (i + 2);
     $('#num').textContent = txt + ' / ' + n;
   }
+  /* 크기가 바뀌면(전체화면·화면 회전) 보던 쪽을 유지한 채 책을 다시 맞춤 */
+  function relayout() {
+    if (!flip || !rebuild) return;
+    var at = 0; try { at = flip.getCurrentPageIndex(); } catch (e) {}
+    rebuild();
+    if (at) try { flip.turnToPage(at); } catch (e) {}
+    refresh();
+  }
+  var rt; function relayoutSoon() { clearTimeout(rt); rt = setTimeout(relayout, 250); }
+  window.addEventListener('resize', relayoutSoon);
+  window.addEventListener('orientationchange', relayoutSoon);
+
+  /* 전체화면 — 아이폰 사파리처럼 전체화면 기능이 없는 브라우저는 화면을 꽉 채우는 보기로 대신함 */
+  var de = document.documentElement;
+  var reqFS = de.requestFullscreen || de.webkitRequestFullscreen;
+  var exitFS = document.exitFullscreen || document.webkitExitFullscreen;
+  function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function setLabel() { $('#fs').textContent = (fsEl() || document.body.classList.contains('fsmode')) ? '✕ 닫기' : '⛶ 전체화면'; }
   $('#fs').onclick = function () {
-    if (document.fullscreenElement) document.exitFullscreen();
-    else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+    if (fsEl()) { exitFS.call(document); return; }
+    if (document.body.classList.contains('fsmode')) { document.body.classList.remove('fsmode'); setLabel(); relayoutSoon(); return; }
+    var p = null;
+    if (reqFS) { try { p = reqFS.call(de); } catch (e) { p = null; } }
+    var fallback = function () { document.body.classList.add('fsmode'); setLabel(); relayoutSoon(); window.scrollTo(0, 0); };
+    if (!reqFS) fallback();
+    else if (p && p.catch) p.catch(fallback);
   };
+  document.addEventListener('fullscreenchange', function () { setLabel(); relayoutSoon(); });
+  document.addEventListener('webkitfullscreenchange', function () { setLabel(); relayoutSoon(); });
   document.addEventListener('keydown', function (e) {
     if (!flip) return;
     if (e.key === 'ArrowRight') flip.flipNext();
